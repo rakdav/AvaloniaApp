@@ -21,14 +21,14 @@ namespace AvaloniaGuideApp
                 var theme = new ThemeSettingsWindowViewModel();
                 theme.LoadSettings();
 
-#if DEBUG
+//#if DEBUG
                 // if debug mode is active, splash is closed
-                desktop.MainWindow = new MainWindow
-                {
-                    DataContext = new MainWindowViewModel()
-                };
-#else
-        // if release mode is active, splash is opened
+                //desktop.MainWindow = new MainWindow
+                //{
+                //    DataContext = new MainWindowViewModel()
+                //};
+//#else
+        //if release mode is active, splash is opened
         desktop.MainWindow = new SplashScreenWindow(() =>
         {
             var mainWindow = new MainWindow
@@ -39,7 +39,7 @@ namespace AvaloniaGuideApp
             mainWindow.Show();
             desktop.MainWindow = mainWindow;
         });
-#endif
+//#endif
             }
 
             base.OnFrameworkInitializationCompleted();
